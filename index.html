@@ -461,7 +461,7 @@ const fmtTs=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString(
 const errMsg=e=>{const m=(e&&e.message)||String(e);
   if(/Invalid login/i.test(m))return 'E-mail ou senha incorretos.';
   if(/not confirmed/i.test(m))return 'Confirme seu e-mail pelo link que enviamos antes de entrar.';
-  if(/não autorizado|Database error saving new user/i.test(m))return 'Este e-mail não está autorizado. Peça acesso ao administrador do RH.';
+  if(/não autorizado|Database error saving new user/i.test(m))return 'Não foi possível criar a senha: este e-mail não está na lista de autorizados do banco (tabela autorizados). Confira se o e-mail foi digitado igual ao do schema.sql.';
   if(/already registered/i.test(m))return 'Este e-mail já tem senha. Use “Entrar” ou “Esqueci a senha”.';
   if(/at least|Password should/i.test(m))return 'A senha precisa ter pelo menos 8 caracteres.';
   if(/rate limit/i.test(m))return 'Muitas tentativas. Aguarde alguns minutos.';
@@ -641,7 +641,8 @@ async function enter(session){
   if(!session){papel=null;all=[];showAuth();return}
   me=(session.user.email||'').toLowerCase();
   const {data,error}=await sb.from('autorizados').select('papel,nome').eq('email',me).maybeSingle();
-  if(error||!data){await sb.auth.signOut();showAuth();setMode('entrar',{t:'Este e-mail não está autorizado. Peça acesso ao administrador do RH.'});return}
+  if(error){await sb.auth.signOut();showAuth();setMode('entrar',{t:'Login feito, mas houve erro ao consultar a lista de autorizados: '+(error.message||error.code||error)});return}
+  if(!data){await sb.auth.signOut();showAuth();setMode('entrar',{t:'Login feito, mas o e-mail '+me+' não está na lista de autorizados. Peça acesso ao administrador do RH.'});return}
   papel=data.papel;
   $('#whoTxt').textContent=(data.nome||me)+' · '+PAPEIS[papel];
   $('#auth').hidden=true;$('#app').hidden=$('#nav').hidden=$('#who').hidden=false;
