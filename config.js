@@ -1,7 +1,6 @@
-// Preencha com os dados do seu projeto Supabase
-// (Supabase > Project Settings > API). Estes dois valores são públicos:
-// a proteção dos dados é feita pelas regras de acesso do banco (schema.sql).
+// Dados públicos do projeto Supabase (Project URL + publishable key).
+// A proteção dos dados é feita pelas regras de acesso do banco (supabase/schema.sql).
 window.RH_CONFIG = {
-  url: 'https://SEU_PROJETO.supabase.co',
-  anonKey: 'SUA_CHAVE_ANON_PUBLICA'
+  url: 'https://swfcqsaeyahbtvpsslry.supabase.co',
+  anonKey: 'sb_publishable_QT3_9ieyRcRwyL4F2kOIFw_G_-9cxjt'
 };

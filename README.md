@@ -28,7 +28,7 @@ descubra o endereço do site, sem login autorizado o banco não entrega nenhum d
    fora deste repositório) para carregar os servidores.
 4. Em **Authentication > URL Configuration**, coloque o endereço do site
    (ex.: `https://SEU_USUARIO.github.io/rh-escolas/`) em *Site URL* e em *Redirect URLs*.
-5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public*
+5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public* (ou a *publishable key*, sb_publishable_...)
    e cole em `config.js`.
 
 ### 2. GitHub Pages
