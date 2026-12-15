@@ -139,6 +139,15 @@ create policy "gerenciar autorizados" on public.autorizados for all to authentic
 -- Ninguém sem login acessa nada
 revoke all on public.servidores, public.historico, public.autorizados from anon;
 
+-- Usuários logados podem chegar às tabelas; o que cada um vê ou altera
+-- é decidido pelas regras (policies) acima. Projetos novos do Supabase
+-- não concedem isso automaticamente.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.servidores  to authenticated;
+grant select, insert, update, delete on public.autorizados to authenticated;
+grant select                         on public.historico   to authenticated;
+grant execute on function public.meu_papel() to authenticated;
+
 -- 6. Primeiro administrador ----------------------------------------------
 -- TROQUE o e-mail abaixo pelo seu antes de rodar.
 insert into public.autorizados (email, nome, papel)
